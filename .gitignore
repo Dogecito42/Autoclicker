@@ -1,0 +1,78 @@
+# AutoClicker Pro - .gitignore
+
+# ==========================================
+# Archivos de PyInstaller (NO SUBIR)
+# ==========================================
+build/
+dist/
+*.spec
+installer_files/
+output/
+
+# ==========================================
+# Python (NO SUBIR)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+*.egg
+
+# ==========================================
+# Entornos virtuales (NO SUBIR)
+# ==========================================
+venv/
+env/
+ENV/
+.venv
+
+# ==========================================
+# IDEs y Editores (NO SUBIR)
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Archivos temporales de Windows (NO SUBIR)
+# ==========================================
+desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# Logs y databases (NO SUBIR)
+# ==========================================
+*.log
+*.sqlite
+*.db
+
+# ==========================================
+# Archivos de testing (NO SUBIR)
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ==========================================
+# Archivos compilados (NO SUBIR)
+# ==========================================
+*.exe
+*.dll
+*.so
+*.dylib
+
+# ==========================================
+# NOTA: Los ejecutables generados (.exe) 
+# NO se suben a Git. Se distribuyen por:
+# - GitHub Releases
+# - Google Drive
+# - Otras plataformas
+# ==========================================
