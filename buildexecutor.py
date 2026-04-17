@@ -29,14 +29,54 @@ def build_executable():
     print("Construyendo ejecutable...")
     print()
     
+    # Limpiar carpetas anteriores
+    import shutil
+    for folder in ['build', 'dist', '__pycache__']:
+        if os.path.exists(folder):
+            print(f"🗑️  Limpiando carpeta: {folder}")
+            shutil.rmtree(folder)
+    
+    # Eliminar .spec antiguo
+    spec_file = 'AutoClicker.spec'
+    if os.path.exists(spec_file):
+        print(f"🗑️  Eliminando: {spec_file}")
+        os.remove(spec_file)
+    
+    print()
+    
+    # Verificar si existe un icono personalizado
+    icon_file = None
+    possible_icons = ["icon.ico", "autoclicker.ico", "app.ico"]
+    
+    for icon in possible_icons:
+        if os.path.exists(icon):
+            icon_file = icon
+            print(f"✓ Icono encontrado: {icon}")
+            break
+    
+    if not icon_file:
+        print("ℹ️  No se encontró icono personalizado (se usará el predeterminado)")
+    
     # Comando de PyInstaller (CORREGIDO - sin requirements.txt)
     command = [
         "pyinstaller",
         "--name=AutoClicker",
         "--onefile",                    # Un solo archivo ejecutable
         "--windowed",                   # Sin consola (solo ventana GUI)
-        "autoclicker.py"
     ]
+    
+    # Agregar icono si existe (ANTES del archivo .py)
+    if icon_file:
+        command.append(f"--icon={icon_file}")
+    
+    # Agregar archivo fuente al final
+    command.append("autoclicker.py")
+    
+    # Mostrar comando para depuración
+    print()
+    print("📝 Comando PyInstaller:")
+    print("   " + " ".join(command))
+    print()
     
     try:
         subprocess.check_call(command)
